@@ -1357,4 +1357,350 @@ body {
         right: 15px;
         bottom: 85px;
     }
+
+    .section-title {
+        font-size: 24px;
+    }
+
+    .section-title::after {
+        width: 180px;
+    }
+
+    .blog-card {
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .updates-title,
+    .awards-title {
+        font-size: 32px;
+    }
+
+    .app-text {
+        font-size: 16px;
+    }
+
+    .scan-text {
+        font-size: 14px;
+    }
+}
+
+/* Welcome Modal */
+.welcome-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10000;
+    animation: fadeIn 0.3s ease;
+}
+
+.welcome-modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.welcome-modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+}
+
+.welcome-modal-content {
+    position: relative;
+    background-color: var(--white);
+    border-radius: 16px;
+    padding: 40px 50px;
+    max-width: 500px;
+    width: 90%;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    animation: slideInDown 0.4s ease;
+}
+
+.welcome-modal-content h2 {
+    color: var(--secondary-color);
+    font-size: 28px;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.welcome-modal-content p {
+    color: var(--text-light);
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.welcome-modal-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn-no-thanks,
+.btn-subscribe {
+    padding: 14px 32px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.btn-no-thanks {
+    background-color: #6c757d;
+    color: var(--white);
+}
+
+.btn-no-thanks:hover {
+    background-color: #5a6268;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(108, 117, 125, 0.4);
+}
+
+.btn-subscribe {
+    background-color: var(--secondary-color);
+    color: var(--white);
+}
+
+.btn-subscribe:hover {
+    background-color: #002550;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 58, 112, 0.4);
+}
+
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-50px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Enhanced Button Styles */
+.btn-book-appointment,
+.btn-find-hospital,
+.btn-read-more,
+.btn-view-all {
+    position: relative;
+    overflow: hidden;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    transition: all 0.3s ease;
+}
+
+.btn-book-appointment:hover,
+.btn-find-hospital:hover,
+.btn-read-more:hover,
+.btn-view-all:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 58, 112, 0.3);
+}
+
+.btn-book-appointment:active,
+.btn-find-hospital:active,
+.btn-read-more:active,
+.btn-view-all:active {
+    transform: translateY(0);
+}
+
+.arrow-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    font-size: 16px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.btn-read-more:hover .arrow-icon,
+.btn-view-all:hover .arrow-icon,
+.btn-find-hospital:hover .arrow-icon {
+    transform: translateX(4px);
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Mega Menu Dropdown */
+.mega-menu .dropdown-content {
+    min-width: 900px;
+    max-width: 1200px;
+    display: none;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 40px;
+}
+
+.mega-menu:hover .dropdown-content {
+    display: grid;
+}
+
+.mega-menu-section {
+    padding: 0 15px;
+}
+
+.mega-menu-section h4 {
+    color: var(--secondary-color);
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--primary-color);
+}
+
+.mega-menu-section a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    color: var(--text-dark);
+    text-decoration: none;
+    font-size: 14px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    margin-bottom: 5px;
+}
+
+.mega-menu-section a:before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background-color: var(--primary-color);
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.mega-menu-section a:hover {
+    background-color: var(--light-bg);
+    color: var(--primary-color);
+    transform: translateX(5px);
+}
+
+/* Mobile Header Improvements */
+@media (max-width: 768px) {
+    .main-header {
+        position: sticky;
+        top: 0;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .header-content {
+        padding: 12px 15px;
+    }
+
+    .logo-section .logo {
+        height: 35px;
+    }
+
+    .search-btn {
+        padding: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .mobile-nav-toggle {
+        order: -1;
+        margin-right: 10px;
+    }
+
+    .hero-section {
+        padding: 40px 15px 60px;
+    }
+
+    .hero-title {
+        font-size: 24px;
+        margin-bottom: 30px;
+        line-height: 1.4;
+    }
+
+    .appointment-form {
+        padding: 25px 20px;
+        margin-bottom: 30px;
+    }
+
+    .input-group {
+        padding: 14px 16px;
+    }
+
+    .input-group svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .btn-book-appointment {
+        width: 100%;
+        padding: 16px 30px;
+        font-size: 16px;
+    }
+
+    .quick-links {
+        gap: 12px;
+    }
+
+    .quick-link-card {
+        min-width: 140px;
+        padding: 18px 15px;
+    }
+
+    .quick-link-card svg {
+        width: 40px;
+        height: 40px;
+    }
+
+    .quick-link-card span {
+        font-size: 13px;
+    }
+
+    .welcome-modal-content {
+        padding: 30px 25px;
+        width: 85%;
+    }
+
+    .welcome-modal-content h2 {
+        font-size: 24px;
+    }
+
+    .welcome-modal-content p {
+        font-size: 14px;
+    }
+
+    .welcome-modal-buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .btn-no-thanks,
+    .btn-subscribe {
+        width: 100%;
+        padding: 14px 24px;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .top-header,
+    .main-header,
+    .app-banner,
+    .emergency-sidebar,
+    .floating-contact,
+    .scroll-to-top,
+    .footer,
+    .welcome-modal {
+        display: none !important;
+    }
 }

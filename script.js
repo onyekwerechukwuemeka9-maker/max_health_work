@@ -297,6 +297,44 @@ document.querySelectorAll('a[href="#"]').forEach(link => {
     });
 });
 
+// Welcome Modal
+const welcomeModal = document.getElementById('welcomeModal');
+const btnNoThanks = document.getElementById('btnNoThanks');
+const btnSubscribe = document.getElementById('btnSubscribe');
+
+window.addEventListener('load', () => {
+    const hasVisited = localStorage.getItem('maxHealthcareVisited');
+
+    if (!hasVisited) {
+        setTimeout(() => {
+            welcomeModal.classList.add('active');
+        }, 1000);
+    }
+});
+
+if (btnNoThanks) {
+    btnNoThanks.addEventListener('click', () => {
+        welcomeModal.classList.remove('active');
+        localStorage.setItem('maxHealthcareVisited', 'true');
+    });
+}
+
+if (btnSubscribe) {
+    btnSubscribe.addEventListener('click', () => {
+        alert('Thank you for subscribing to Max Healthcare alerts!');
+        welcomeModal.classList.remove('active');
+        localStorage.setItem('maxHealthcareVisited', 'true');
+    });
+}
+
+const welcomeModalOverlay = document.querySelector('.welcome-modal-overlay');
+if (welcomeModalOverlay) {
+    welcomeModalOverlay.addEventListener('click', () => {
+        welcomeModal.classList.remove('active');
+        localStorage.setItem('maxHealthcareVisited', 'true');
+    });
+}
+
 // Console Log for Development
 console.log('Max Healthcare Website - JavaScript Loaded Successfully');
 console.log('All interactive elements initialized');
